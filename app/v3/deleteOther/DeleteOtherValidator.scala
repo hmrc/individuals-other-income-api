@@ -14,12 +14,24 @@
  * limitations under the License.
  */
 
-package v3.deleteOther.def1.model.request
+package v3.deleteOther
 
-import api.models.domain.{Nino, TaxYear}
-import v3.deleteOther.DeleteOtherSchema
+import api.controllers.validators.Validator
+import api.controllers.validators.resolvers.*
+import api.models.domain.TaxYear
+import api.models.errors.MtdError
+import cats.data.Validated
+import cats.implicits.*
 import v3.deleteOther.model.request.DeleteOtherRequestData
 
-case class Def1_DeleteOtherRequest(nino: Nino, taxYear: TaxYear) extends DeleteOtherRequestData {
-  val schema: DeleteOtherSchema = DeleteOtherSchema.Def1
+class DeleteOtherValidator(nino: String, taxYear: String) extends Validator[DeleteOtherRequestData] {
+
+  private lazy val resolveTaxYear = ResolveDetailedTaxYear(minimumTaxYear = TaxYear.ending(2026))
+
+  override def validate: Validated[Seq[MtdError], DeleteOtherRequestData] =
+    (
+      ResolveNino(nino),
+      resolveTaxYear(taxYear)
+    ).mapN(DeleteOtherRequestData.apply)
+
 }

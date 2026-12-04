@@ -23,7 +23,6 @@ import api.models.domain.{Nino, TaxYear}
 import api.models.outcomes.ResponseWrapper
 import play.api.Configuration
 import uk.gov.hmrc.http.StringContextOps
-import v3.deleteOther.def1.model.request.Def1_DeleteOtherRequest
 import v3.deleteOther.model.request.DeleteOtherRequestData
 
 import scala.concurrent.Future
@@ -68,7 +67,7 @@ class DeleteOtherConnectorSpec extends ConnectorSpec {
     protected val nino: String = "AA111111A"
 
     protected val request: DeleteOtherRequestData =
-      Def1_DeleteOtherRequest(
+      DeleteOtherRequestData(
         nino = Nino(nino),
         taxYear = taxYear
       )
