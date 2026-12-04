@@ -21,7 +21,6 @@ import api.models.domain.{Nino, TaxYear}
 import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.services.ServiceSpec
-import v3.deleteOther.def1.model.request.Def1_DeleteOtherRequest
 import v3.deleteOther.model.request.DeleteOtherRequestData
 
 import scala.concurrent.Future
@@ -77,7 +76,7 @@ class DeleteOtherServiceSpec extends ServiceSpec {
     private val nino    = Nino("AA112233A")
     private val taxYear = TaxYear.fromMtd("2025-26")
 
-    val request: DeleteOtherRequestData = Def1_DeleteOtherRequest(
+    val request: DeleteOtherRequestData = DeleteOtherRequestData(
       nino = nino,
       taxYear = taxYear
     )

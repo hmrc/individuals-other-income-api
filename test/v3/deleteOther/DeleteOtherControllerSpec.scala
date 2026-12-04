@@ -27,7 +27,6 @@ import api.services.MockAuditService
 import play.api.Configuration
 import play.api.libs.json.JsValue
 import play.api.mvc.Result
-import v3.deleteOther.def1.model.request.Def1_DeleteOtherRequest
 import v3.deleteOther.model.request.DeleteOtherRequestData
 
 import scala.concurrent.ExecutionContext.Implicits.global
@@ -43,7 +42,7 @@ class DeleteOtherControllerSpec
 
   val taxYear: String = "2025-26"
 
-  val requestData: DeleteOtherRequestData = Def1_DeleteOtherRequest(
+  val requestData: DeleteOtherRequestData = DeleteOtherRequestData(
     nino = parsedNino,
     taxYear = TaxYear.fromMtd(taxYear)
   )
