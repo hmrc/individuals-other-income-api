@@ -18,7 +18,6 @@ package v3.deleteOther
 
 import api.controllers.validators.Validator
 import api.utils.UnitSpec
-import v3.deleteOther.def1.Def1_DeleteOtherValidator
 import v3.deleteOther.model.request.DeleteOtherRequestData
 
 class DeleteOtherValidatorFactorySpec extends UnitSpec {
@@ -29,14 +28,13 @@ class DeleteOtherValidatorFactorySpec extends UnitSpec {
   private val validatorFactory = new DeleteOtherValidatorFactory
 
   "validator" should {
-    "return the Def1 validator" when {
-      "given a request handled by a Def1 schema" in {
+    "return the validator" when {
+      "given a valid request" in {
         val result: Validator[DeleteOtherRequestData] = validatorFactory.validator(validNino, validTaxYear)
-        result shouldBe a[Def1_DeleteOtherValidator]
+        result shouldBe a[DeleteOtherValidator]
 
       }
     }
-
   }
 
 }

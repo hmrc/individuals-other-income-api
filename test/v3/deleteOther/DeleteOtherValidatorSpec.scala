@@ -14,16 +14,16 @@
  * limitations under the License.
  */
 
-package v3.deleteOther.def1
+package v3.deleteOther
 
 import api.config.MockAppConfig
 import api.models.domain.{Nino, TaxYear}
 import api.models.errors.*
 import api.models.utils.JsonErrorValidators
 import api.utils.UnitSpec
-import v3.deleteOther.def1.model.request.Def1_DeleteOtherRequest
+import v3.deleteOther.model.request.DeleteOtherRequestData
 
-class Def1_DeleteOtherValidatorSpec extends UnitSpec with JsonErrorValidators with MockAppConfig {
+class DeleteOtherValidatorSpec extends UnitSpec with JsonErrorValidators with MockAppConfig {
 
   private implicit val correlationId: String = "correlationId"
   private val validNino                      = "AA123456A"
@@ -33,7 +33,7 @@ class Def1_DeleteOtherValidatorSpec extends UnitSpec with JsonErrorValidators wi
   private val parsedTaxYear = TaxYear.fromMtd(validTaxYear)
 
   def validator(nino: String = validNino, taxYear: String = validTaxYear) =
-    new Def1_DeleteOtherValidator(nino, taxYear)
+    new DeleteOtherValidator(nino, taxYear)
 
   def validate(nino: String = validNino, taxYear: String = validTaxYear) =
     validator(nino, taxYear).validateAndWrapResult()
@@ -43,7 +43,7 @@ class Def1_DeleteOtherValidatorSpec extends UnitSpec with JsonErrorValidators wi
   "running a validation" should {
     "return no errors" when {
       "a valid request is supplied" in new SetupConfig {
-        validate(validNino, validTaxYear) shouldBe Right(Def1_DeleteOtherRequest(parsedNino, parsedTaxYear))
+        validate(validNino, validTaxYear) shouldBe Right(DeleteOtherRequestData(parsedNino, parsedTaxYear))
       }
     }
 
