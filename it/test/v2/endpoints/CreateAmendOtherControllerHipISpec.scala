@@ -42,6 +42,7 @@ class CreateAmendOtherControllerHipISpec extends IntegrationBaseSpec with JsonEr
         val response: WSResponse = await(request().put(requestBodyAlignedTaxYear))
         response.status shouldBe OK
         response.body shouldBe ""
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made (TYS) without foreignTaxCreditRelief" in new Test {
@@ -53,6 +54,7 @@ class CreateAmendOtherControllerHipISpec extends IntegrationBaseSpec with JsonEr
         val response: WSResponse = await(request().put(requestBodyJsonWithoutForeignTaxCreditRelief))
         response.status shouldBe OK
         response.body shouldBe ""
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -120,6 +122,7 @@ class CreateAmendOtherControllerHipISpec extends IntegrationBaseSpec with JsonEr
             errors = None
           ))
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -188,6 +191,7 @@ class CreateAmendOtherControllerHipISpec extends IntegrationBaseSpec with JsonEr
           ))
 
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -295,6 +299,7 @@ class CreateAmendOtherControllerHipISpec extends IntegrationBaseSpec with JsonEr
         val response: WSResponse = await(request().put(allInvalidValueRequestBodyJson))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe Json.toJson(wrappedErrors)
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "complex error scenario" in new Test {
@@ -420,6 +425,7 @@ class CreateAmendOtherControllerHipISpec extends IntegrationBaseSpec with JsonEr
         val response: WSResponse = await(request().put(createAmendErrorsRequest))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe createAmendErrorsResponse
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -672,6 +678,7 @@ class CreateAmendOtherControllerHipISpec extends IntegrationBaseSpec with JsonEr
             val response: WSResponse = await(request().put(requestBody))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -702,6 +709,7 @@ class CreateAmendOtherControllerHipISpec extends IntegrationBaseSpec with JsonEr
             val response: WSResponse = await(request().put(requestBodyAlignedTaxYear))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
