@@ -128,8 +128,10 @@ class VersionRoutingRequestHandlerSpec extends UnitSpec with Inside with MockApp
 
       private val request: RequestHeader = buildRequest("/v1")
 
-      inside(requestHandler.routeRequest(request)) { case Some(ea: EssentialAction) =>
-        val result: Accumulator[ByteString, Result] = ea.apply(request)
+      inside(requestHandler.handlerForRequest(request)) { case (updatedRequest: RequestHeader, ea: EssentialAction) =>
+        updatedRequest.attrs.get(CorrelationIdKey) shouldBe Some(correlationId)
+
+        val result: Accumulator[ByteString, Result] = ea.apply(updatedRequest)
 
         status(result) shouldBe NOT_ACCEPTABLE
         contentAsJson(result) shouldBe InvalidAcceptHeaderError.asJson
@@ -145,8 +147,10 @@ class VersionRoutingRequestHandlerSpec extends UnitSpec with Inside with MockApp
 
       private val request: RequestHeader = buildRequest("/v3")
 
-      inside(requestHandler.routeRequest(request)) { case Some(ea: EssentialAction) =>
-        val result: Accumulator[ByteString, Result] = ea.apply(request)
+      inside(requestHandler.handlerForRequest(request)) { case (updatedRequest: RequestHeader, ea: EssentialAction) =>
+        updatedRequest.attrs.get(CorrelationIdKey) shouldBe Some(correlationId)
+
+        val result: Accumulator[ByteString, Result] = ea.apply(updatedRequest)
 
         status(result) shouldBe NOT_ACCEPTABLE
         header("X-CorrelationId", result) shouldBe Some(correlationId)
@@ -162,8 +166,10 @@ class VersionRoutingRequestHandlerSpec extends UnitSpec with Inside with MockApp
 
       private val request: RequestHeader = buildRequest("/v1")
 
-      inside(requestHandler.routeRequest(request)) { case Some(ea: EssentialAction) =>
-        val result: Accumulator[ByteString, Result] = ea.apply(request)
+      inside(requestHandler.handlerForRequest(request)) { case (updatedRequest: RequestHeader, ea: EssentialAction) =>
+        updatedRequest.attrs.get(CorrelationIdKey) shouldBe Some(correlationId)
+
+        val result: Accumulator[ByteString, Result] = ea.apply(updatedRequest)
 
         status(result) shouldBe NOT_FOUND
         contentAsJson(result) shouldBe UnsupportedVersionError.asJson
@@ -181,8 +187,10 @@ class VersionRoutingRequestHandlerSpec extends UnitSpec with Inside with MockApp
 
       private val request: RequestHeader = buildRequest("/v3")
 
-      inside(requestHandler.routeRequest(request)) { case Some(ea: EssentialAction) =>
-        val result: Accumulator[ByteString, Result] = ea.apply(request)
+      inside(requestHandler.handlerForRequest(request)) { case (updatedRequest: RequestHeader, ea: EssentialAction) =>
+        updatedRequest.attrs.get(CorrelationIdKey) shouldBe Some(correlationId)
+
+        val result: Accumulator[ByteString, Result] = ea.apply(updatedRequest)
 
         status(result) shouldBe NOT_FOUND
         header("X-CorrelationId", result) shouldBe Some(correlationId)
@@ -239,8 +247,12 @@ class VersionRoutingRequestHandlerSpec extends UnitSpec with Inside with MockApp
       val maybeAcceptHeader: Option[String] = Some("application/vnd.hmrc.5.0+json")
 
       private val request: RequestHeader = buildRequest("/v2")
-      inside(requestHandler.routeRequest(request)) { case Some(ea: EssentialAction) =>
-        val result: Accumulator[ByteString, Result] = ea.apply(request)
+
+      inside(requestHandler.handlerForRequest(request)) { case (updatedRequest: RequestHeader, ea: EssentialAction) =>
+        updatedRequest.attrs.get(CorrelationIdKey) shouldBe Some(correlationId)
+
+        val result: Accumulator[ByteString, Result] = ea.apply(updatedRequest)
+
         status(result) shouldBe NOT_FOUND
         contentAsJson(result) shouldBe UnsupportedVersionError.asJson
         header("X-CorrelationId", result) shouldBe Some(correlationId)

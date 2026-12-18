@@ -200,7 +200,8 @@ class AuthorisedControllerSpec
       override val lookupService: MtdIdLookupService  = mockMtdIdLookupService
       override val idGenerator: IdGenerator           = mockIdGenerator
 
-      def action(nino: String, correlationId: String = correlationId): Action[AnyContent] = authorisedAction(nino).async {
+      def action(nino: String, expectedCorrelationId: String = correlationId): Action[AnyContent] = authorisedAction(nino).async { request =>
+        request.attrs.get(CorrelationIdKey) shouldBe Some(expectedCorrelationId)
         Future.successful(Ok(JsObject.empty))
       }
 
